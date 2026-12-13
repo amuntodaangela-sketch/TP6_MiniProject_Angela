@@ -11,3 +11,11 @@ Mini project Kotlin Console untuk memenuhi Jobsheet 6.
 
 ## Pengembang
 Angela
+# TP6 Mini Project Angela
+
+## Deskripsi Masalah
+Project ini dibuat untuk memenuhi Jobsheet 6
+tentang penerapan Git dan GitHub.
+
+## Nama Siswa
+Angela
