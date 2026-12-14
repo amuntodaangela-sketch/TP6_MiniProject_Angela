@@ -1,2 +1,3 @@
-T01;Belajar Kotlin;false
+T01;Belajar Kotlin;true
 T02;Belajar kiotlin;false
+T03;Matematika;false
