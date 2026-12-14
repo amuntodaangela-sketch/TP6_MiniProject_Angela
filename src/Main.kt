@@ -1,14 +1,51 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
+import java.io.File
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
-    }
+fun main() {
+    val file = File("agenda_tugas_tp6.txt")
+    val daftar = Penyimpanan.muat(file)
+    val service = TugasService(daftar)
+    var pilihan: Int
+
+    do {
+        println("\n=== AGENDA TUGAS ===")
+        println("1. Tambah tugas")
+        println("2. Tampilkan tugas")
+        println("3. Cari tugas")
+        println("4. Ubah status")
+        println("5. Simpan data")
+        println("0. Keluar")
+        print("Pilihan: ")
+        pilihan = readln().toIntOrNull() ?: -1
+
+        when (pilihan) {
+            1 -> {
+                print("ID tugas: ")
+                val id = readln()
+                print("Judul tugas: ")
+                val judul = readln()
+                println(if (service.tambah(id, judul))
+                    "Tugas ditambahkan" else "Data tidak valid atau ID duplikat")
+            }
+            2 -> service.tampilkan()
+            3 -> {
+                print("ID yang dicari: ")
+                val hasil = service.cari(readln())
+                println(hasil ?: "Tugas tidak ditemukan")
+            }
+            4 -> {
+                print("ID tugas: ")
+                println(if (service.ubahStatus(readln()))
+                    "Status diubah" else "Tugas tidak ditemukan")
+            }
+            5 -> {
+                Penyimpanan.simpan(file, daftar)
+                println("Data disimpan")
+            }
+            0 -> {
+                Penyimpanan.simpan(file, daftar)
+                println("Program selesai")
+            }
+            else -> println("Pilihan tidak tersedia")
+        }
+    } while (pilihan != 0)
 }
