@@ -30,3 +30,9 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Local Project Files ###
+.idea/
+*.iml
+build/
+.gradle/
